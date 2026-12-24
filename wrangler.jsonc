@@ -1,0 +1,20 @@
+{
+  "name": "leafnote",
+  "main": "server/cloudflare.js",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "leafnote-db",
+      "database_id": "51e97d0b-3999-45a2-a585-cd82e323ad46",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

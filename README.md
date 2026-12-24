@@ -121,3 +121,16 @@ Codex assisted with implementation, tests and documentation. The prompts below a
 ## Credits
 
 DM Sans and Lora are bundled through Fontsource under the SIL Open Font License. Icons come from Lucide. The logo and landscape are project-specific SVGs.
+
+## Standalone Cloudflare demo (optional)
+
+This branch adds a separate Worker entry point without changing local Express or Docker. Use a Cloudflare account on the free plan, create a D1 database named `leafnote-db`, and replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.jsonc` with its ID. Run from the repository root:
+
+```sh
+npm ci
+npm run build
+npx wrangler d1 migrations apply leafnote-db --remote
+npx wrangler deploy
+```
+
+For Git integration, select this branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment has not yet been verified against a live Cloudflare account.

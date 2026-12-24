@@ -10,3 +10,5 @@ playwright-report/
 .DS_Store
 .vscode/
 .idea/
+.wrangler/
+.dev.vars*

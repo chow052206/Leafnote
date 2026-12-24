@@ -134,3 +134,5 @@ npx wrangler deploy
 ```
 
 For Git integration, select this branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment has not yet been verified against a live Cloudflare account.
+
+After deployment, verify `/api/health` and create, edit, reload and delete a test note in the browser.

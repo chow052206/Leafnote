@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "leafnote-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "51e97d0b-3999-45a2-a585-cd82e323ad46",
       "migrations_dir": "drizzle"
     }
   ]

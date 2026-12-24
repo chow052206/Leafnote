@@ -124,7 +124,7 @@ DM Sans and Lora are bundled through Fontsource under the SIL Open Font License.
 
 ## Standalone Cloudflare demo (optional)
 
-This branch adds a separate Worker entry point without changing local Express or Docker. Use a Cloudflare account on the free plan, create a D1 database named `leafnote-db`, and replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.jsonc` with its ID. Run from the repository root:
+This branch adds a separate Worker entry point without changing local Express or Docker. Use a Cloudflare account on the free plan, create a D1 database named `leafnote-db`, and set the database ID in `wrangler.jsonc` to your own database ID. Run from the repository root:
 
 ```sh
 npm ci
@@ -133,6 +133,12 @@ npx wrangler d1 migrations apply leafnote-db --remote
 npx wrangler deploy
 ```
 
-For Git integration, select this branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment has not yet been verified against a live Cloudflare account.
+For Git integration, select this branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment was manually verified by the project owner on 25 December 2026.
 
 After deployment, verify `/api/health` and create, edit, reload and delete a test note in the browser.
+
+### Live demo and manual verification
+
+[Open Leafnote](https://leafnote.chow052206.workers.dev)
+
+On 25 December 2026, the project owner reported passing local CRUD and restart persistence checks, and hosted CRUD, reload persistence and incognito notebook isolation checks. Docker runtime testing remains unverified. Cloudflare deployment preparation was assisted by ChatGPT.

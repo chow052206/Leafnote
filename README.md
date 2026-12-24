@@ -2,9 +2,9 @@
 
 A simple note management application for the SuDu AI internship assessment. Users can create, view, edit and delete text-based notes.
 
-[Live demo](https://leafnote.chow052206.workers.dev) · [Mobile screenshot](docs/mobile.png)
+[Live demo](https://leafnote.chow052206.workers.dev)
 
-![Desktop screenshot](docs/desktop.png)
+The app starts with four sample notes: Assignment checklist, Internship preparation, Things to do and Thailand trip.
 
 ## Tech stack
 
@@ -91,7 +91,7 @@ Codex assisted with implementation, tests and documentation. The prompts below a
 
 Run `npm test` for API tests and `npm run test:e2e` for browser tests (Chrome required by default).
 
-I manually tested local and online CRUD, local persistence after restarting the server, online persistence after refreshing, and separate notebooks in an incognito browser session. These checks passed. Docker runtime has not been tested.
+I manually tested local and online CRUD, local persistence after restarting the server, online persistence after refreshing, and separate notebooks in an incognito browser session. These checks passed before the sample notes were updated. Browser test expectations have been updated for the four new notes, but the tests have not been rerun. Docker runtime has not been tested.
 
 ## Deployment
 

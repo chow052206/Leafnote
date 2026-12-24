@@ -4,7 +4,9 @@ A small, single-user notebook built with Vue 3, JavaScript, Express 5 and SQLite
 
 ![Leafnote desktop workspace with nine sample notes](docs/desktop.png)
 
-[Mobile screenshot](docs/mobile.png) · [REST API](#rest-api) · [Development Process](#development-process)
+**[Live Demo — Open Leafnote](https://leafnote.chow052206.workers.dev)**
+
+[Mobile screenshot](docs/mobile.png) · [REST API](#rest-api) · [Development Process](#development-process) · [Testing results](#live-demo-and-manual-verification)
 
 ## Quick start
 
@@ -18,7 +20,9 @@ npm start
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). For development with Vue hot reload, run `npm run dev` after installation and open [http://127.0.0.1:5173](http://127.0.0.1:5173).
 
-### Docker
+### Docker (optional bonus)
+
+Docker configuration is provided; the container has not yet been run and verified.
 
 ```sh
 docker compose up --build
@@ -69,7 +73,7 @@ Each response record includes a UUID `id`, an `updated` timestamp in Unix millis
 - **Vue** uses single-file components and the Composition API. A draft is separate from the persisted note. The UI changes the collection after a successful response. Failed saves keep the editor open. Only layout and theme preferences use local storage.
 - **Express** serves the compiled Vue client and API from one origin. `server/api.js` owns the CRUD rules and parameterized SQL. `shared/notes.js` supplies client and server validation. The API checks input independently of browser validation.
 - **SQLite** runs in WAL mode, with the schema in `drizzle/0000_notes.sql`. This suits a small personal collection. The synchronous local driver and client-side filtering keep the code small. Larger workloads would benefit from server-side pagination, full-text search and a nonblocking database driver.
-- **Private deployment** uses a Cloudflare Worker and D1, a SQLite-backed database. The Worker shares the query and validation layer with Express. The platform controls access and supplies the owner identity. Hosted data is separate from the local file. The private URL is intentionally omitted from the review package.
+- **Public demo** uses Cloudflare Workers and D1, a SQLite-backed database. The standalone Worker (`server/cloudflare.js`) shares the query and validation layer with Express and isolates notebooks using browser cookies. It does not implement account authentication. Hosted data is separate from the local SQLite file. The original private Sites adapter is retained separately.
 - **Local deployment** has one shared notebook and no login. Keep the Express port private. For a hosted Node deployment, mount a persistent volume at `/app/data`, run one replica and put authentication in front of it. The optional Worker build runs only when a Sites manifest is present.
 
 ## Tests
@@ -124,7 +128,7 @@ DM Sans and Lora are bundled through Fontsource under the SIL Open Font License.
 
 ## Standalone Cloudflare demo (optional)
 
-This branch adds a separate Worker entry point without changing local Express or Docker. Use a Cloudflare account on the free plan, create a D1 database named `leafnote-db`, and set the database ID in `wrangler.jsonc` to your own database ID. Run from the repository root:
+The repository includes a separate Worker entry point without changing local Express or Docker. Use a Cloudflare account on the free plan, create a D1 database named `leafnote-db`, and set the database ID in `wrangler.jsonc` to your own database ID. Run from the repository root:
 
 ```sh
 npm ci
@@ -133,7 +137,7 @@ npx wrangler d1 migrations apply leafnote-db --remote
 npx wrangler deploy
 ```
 
-For Git integration, select this branch, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment was manually verified by the project owner on 25 December 2026.
+For Git integration, select the branch containing the Worker configuration (the current demo uses `cloudflare-deploy`), use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Apply the SQL migration in `drizzle/0000_notes.sql` to the remote D1 database before testing. The public demo uses a random browser cookie as a bearer token for notebook isolation, not account authentication. Clearing cookies loses access to that notebook. Do not store sensitive information in the demo. Local SQLite and remote D1 are independent. Standalone deployment was manually verified by the project owner on 25 December 2026.
 
 After deployment, verify `/api/health` and create, edit, reload and delete a test note in the browser.
 
@@ -141,4 +145,15 @@ After deployment, verify `/api/health` and create, edit, reload and delete a tes
 
 [Open Leafnote](https://leafnote.chow052206.workers.dev)
 
-On 25 December 2026, the project owner reported passing local CRUD and restart persistence checks, and hosted CRUD, reload persistence and incognito notebook isolation checks. Docker runtime testing remains unverified. Cloudflare deployment preparation was assisted by ChatGPT.
+Manual verification performed by the project owner on 25 December 2026:
+
+| Check | Result |
+| --- | --- |
+| Local CRUD | Pass |
+| Local SQLite persistence after server restart | Pass |
+| Hosted CRUD | Pass |
+| Hosted D1 persistence after page reload | Pass |
+| Separate notebook in incognito browser session | Pass |
+| Docker runtime | Not tested (optional bonus) |
+
+Cloudflare deployment preparation was assisted by ChatGPT. These are owner-reported manual checks, not a new automated test run.

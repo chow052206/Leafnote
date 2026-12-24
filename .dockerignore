@@ -1,0 +1,10 @@
+.git
+.openai
+.sites-runtime
+node_modules
+dist
+test-results
+data
+.env*
+*.sqlite*
+docs
